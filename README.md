@@ -7,7 +7,7 @@ Edit config.js. Demo PIN: 1234. Demo voucher has no value. **All static files ar
 
 Optional notifications: create a Formspree form, verify your email, and paste its public form endpoint into notificationEndpoint. Test delivery and check quotas/spam controls. Events are best-effort, can be spoofed or duplicated, and are not proof of redemption. No uploaded PDF is sent to the service. With the endpoint blank, no notifications are sent.
 
-PDFs are genuine AcroForm files. Download, fill in a PDF reader, save a copy and upload. The website reads PDF text and form annotations via PDF.js loaded from jsDelivr; an internet connection and CDN availability are required. Image-only scans and handwritten answers are not supported. A38 accepts any occurrence of click, B69 any occurrence of gpcr (case-insensitive). The final form requires the BE-01 identifier but accepts either choice. Progress is saved in the same browser; clear site storage to restart. PIN is requested again after reload.
+PDFs are genuine AcroForm files. Download, fill in a PDF reader, save a copy and upload. The website reads PDF text and form annotations via PDF.js loaded from jsDelivr; an internet connection and CDN availability are required. Image-only scans and handwritten answers are not supported. A38 accepts any occurrence of click, B69 any occurrence of gpcr (case-insensitive). The final form requires the BE-01 identifier but accepts either choice. Progress is held only in the open page. Reloading starts a new application and requests the PIN again.
 
 Test: wrong PIN; correct PIN; wrong A38; correct A38; wrong B69; correct B69; final PDF; voucher; closing message. Test on the recipient's Android device. This package has not been deployed or browser end-to-end tested.
 
