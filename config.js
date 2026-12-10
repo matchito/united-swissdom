@@ -1,1 +1,1 @@
-window.US_CONFIG = { pin: '1234', voucher: 'DEMO-XXXX-XXXX', notificationEndpoint: 'https://ntfy.sh/swissdomapplication' };
+window.US_CONFIG = { pin: 'A7X9', voucher: 'DEMO-XXXX-XXXX', notificationEndpoint: 'https://ntfy.sh/swissdomapplication' };
