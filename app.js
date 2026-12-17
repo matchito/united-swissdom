@@ -1,4 +1,4 @@
-import {connect} from './connection.js?v=simple2';
+import {connect} from './connection.js?v=20261217-2015';
 const cfg=window.US_CONFIG, office=document.querySelector('#office'),gate=document.querySelector('#gate'),modal=document.querySelector('#modal');
 let db; let pending=false, voucher='';
 let stage=0;let attempts=0,busy=false;
