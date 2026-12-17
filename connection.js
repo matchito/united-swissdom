@@ -1,7 +1,7 @@
 // Direct Supabase HTTP API; no external authentication library.
 export async function connect(cfg){
  const url=new URL(cfg.supabaseUrl).origin, key=String(cfg.supabaseKey||'').trim();
- if(!key.startsWith('sb_publishable_') && !key.startsWith('eyJ')) throw Error('Missing valid publishable key in config.js');
+ if(!key || key==='YOUR-PUBLISHABLE-KEY' || key.startsWith('sb_secret_')) throw Error('Missing valid publishable key in config.js');
  const slot='swissdom-session-'+url; let session; try{session=JSON.parse(localStorage.getItem(slot)||'null')}catch{}
  function save(s){session=s; if(s)localStorage.setItem(slot,JSON.stringify(s));else localStorage.removeItem(slot)}
  async function request(path,body,token,method='POST',extra={}){const r=await fetch(url+path,{method,headers:{apikey:key,...(token?{Authorization:'Bearer '+token}:{}),'Content-Type':'application/json',...extra},...(method==='GET'?{}:{body:body instanceof Blob?body:JSON.stringify(body)})});const raw=await r.text();let data;try{data=JSON.parse(raw)}catch{data=raw}if(!r.ok)throw Error(data?.msg||data?.message||data?.error_description||data?.error||raw||String(r.status));return data;}
